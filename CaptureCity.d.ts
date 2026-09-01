@@ -4,7 +4,7 @@ import Move from '@civ-clone/base-unit-action-move/Move';
 import Tile from '@civ-clone/core-world/Tile';
 import Unit from '@civ-clone/core-unit/Unit';
 export declare class CaptureCity extends Move {
-  #private;
+  private _city;
   constructor(
     from: Tile,
     to: Tile,

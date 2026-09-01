@@ -8,7 +8,7 @@ import Tile from '@civ-clone/core-world/Tile';
 import Unit from '@civ-clone/core-unit/Unit';
 
 export class CaptureCity extends Move {
-  #city: City;
+  private _city: City;
 
   constructor(
     from: Tile,
@@ -19,11 +19,11 @@ export class CaptureCity extends Move {
   ) {
     super(from, to, unit, ruleRegistry);
 
-    this.#city = city;
+    this._city = city;
   }
   perform(): boolean {
     if (super.perform()) {
-      this.#city.capture(this.unit().player());
+      this._city.capture(this.unit().player());
 
       return true;
     }
